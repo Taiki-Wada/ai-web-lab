@@ -1,5 +1,6 @@
 """Daily fixed-format Pages check. No external inputs other than this repository and site."""
 import argparse
+import json
 from datetime import date, datetime, timedelta, timezone
 import os
 import re
@@ -92,12 +93,26 @@ def commit(parent, updated):
     return rev
 
 
+def request_if_missing(revision):
+    # Observe branch-triggered builds first. Never retry a failed Pages deployment.
+    repo = "repos/Taiki-Wada/ai-web-lab"
+    time.sleep(15)
+    result = json.loads(subprocess.check_output(
+        ["gh", "api", f"{repo}/actions/runs?head_sha={revision}&branch=gh-pages"]))
+    builds = [r for r in result["workflow_runs"] if r["head_sha"] == revision
+              and r["path"] == "dynamic/pages/pages-build-deployment"]
+    if builds:
+        require(any(r["conclusion"] in (None, "success") for r in builds), "Pages build stopped")
+        print("Found existing Pages build, no new request")
+        return
+    subprocess.run(["gh", "api", "--method", "POST", repo + "/pages/builds"], check=True)
+
+
 def publish(revision):
     require(os.environ.get("GITHUB_REF") == "refs/heads/main" and
             os.environ.get("GITHUB_REPOSITORY") == "Taiki-Wada/ai-web-lab", "unexpected target")
     subprocess.run(["git", "push", "origin", revision + ":refs/heads/gh-pages"], check=True)
-    # A push using GITHUB_TOKEN alone does not trigger Pages.
-    subprocess.run(["gh", "api", "--method", "POST", "repos/Taiki-Wada/ai-web-lab/pages/builds"], check=True)
+    request_if_missing(revision)
 
 
 def run(parent, write=False, inject=False):

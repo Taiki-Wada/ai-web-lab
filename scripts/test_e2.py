@@ -1,11 +1,30 @@
 from datetime import date, timedelta
 import unittest
+import json
 from unittest.mock import patch
 
 import e2
 
 
 class DailyCheck(unittest.TestCase):
+    @patch("e2.time.sleep")
+    @patch("e2.subprocess.check_output")
+    @patch("e2.subprocess.run")
+    def test_only_request_missing_build(self, post, query, sleep):
+        def results(status):
+            return json.dumps({"workflow_runs": [{"head_sha": "sample",
+                "path": "dynamic/pages/pages-build-deployment", "conclusion": status}]})
+        for state in (None, "success"):
+            query.return_value = results(state)
+            e2.request_if_missing("sample")
+        query.return_value = results("failure")
+        with self.assertRaisesRegex(ValueError, "Pages build stopped"):
+            e2.request_if_missing("sample")
+        post.assert_not_called()
+        query.return_value = '{"workflow_runs":[]}'
+        e2.request_if_missing("sample")
+        post.assert_called_once()
+
     def setUp(self):
         self.template = {name: e2.git("show", "HEAD:site/" + name) for name in e2.FILES}
         self.day = date(2026, 12, 16)
