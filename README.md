@@ -8,6 +8,9 @@ AIによるWebサイトの自律開発・運営モデルを構築し、実測す
 
 - [プロジェクト憲章・実験方針](docs/CHARTER.md)
 - [AI共通作業ルール](AGENTS.md)
+- [実験記録とサイト選定](docs/EXPERIMENTS.md)
+
+初回試作は [作業時間計算機](site/index.html) です。手元で `site/index.html` をブラウザで開けます。テストは Node.js 22 でリポジトリ直下から `node --test` を実行します。追加パッケージは不要です。
 
 初期実行エージェント: Codex。Claude Code等は将来の比較・代替対象。GitHubは共通管理基盤。
 
