@@ -1,0 +1,38 @@
+* { box-sizing: border-box }
+:root { color: #172443; background: #f6f7fc; font: 16px/1.7 system-ui, sans-serif }
+body { width: min(980px, 92%); margin: auto }
+header, .row, header strong { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+header { padding: 22px 0; border-bottom: 1px solid #d3d9ea; font-size: 20px }
+a, button, h1 span, .tag { color: #2145cd }
+a, button, summary { font: bold 14px/1.6 system-ui, sans-serif; cursor: pointer }
+a, button { text-underline-offset: 4px }
+button { background: none; border: 0; padding: 8px 0; text-decoration: underline }
+main { margin: clamp(28px, 5vw, 58px) auto 32px }
+p, h1, h2 { margin: 0 }
+.tag { font: bold 13px monospace; letter-spacing: .12em }
+h1 { font-size: clamp(25px, 5.2vw, 56px); margin: 6px 0; line-height: 1.4 }
+h2 { font-size: 18px }
+.panels { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18px; margin: 30px 0 20px }
+form, section { border-radius: 20px; padding: clamp(18px, 3vw, 34px) }
+form { background: white; border: 1px solid #dce1f2 }
+#hint, footer { font-size: 14px; color: #515e77 }
+#hint { margin: 8px 0 18px }
+label { display: grid; grid-template-columns: 1fr 6em 3.5em; gap: 10px; align-items: center; padding: 9px 0; font-size: 15px }
+input { width: 100%; border: 1px solid #939fbb; padding: 8px; border-radius: 8px; background: #f7f9ff; color: inherit; font: 600 18px system-ui; text-align: right }
+input:invalid { border: 2px solid #b3261e }
+section { background: #2145cd; color: white; display: grid; align-items: center }
+.hero { margin: 6px 0 26px; font-weight: bold }
+.hero b { font-size: clamp(48px, 7vw, 80px); line-height: 1.1; letter-spacing: -.04em; color: #aeffdc }
+.track { margin: 6px 0 16px; border-radius: 3px; overflow: hidden; background: #1439aa }
+.track div { height: 12px; background: white }
+#autoBar { background: #aeffdc }
+.payback { border-top: 1px solid #7890ef; padding-top: 18px; margin-top: 28px; flex-wrap: wrap }
+.payback strong { font-size: 20px }
+summary { padding: 8px 0 }
+details p { margin-top: 10px; max-width: 48em }
+footer { border-top: 1px solid #d3d9ea; padding: 20px 0 }
+@media (max-width: 790px) {
+  .panels { grid-template-columns: 1fr; margin-top: 20px }
+  body { max-width: 560px }
+  label { font-size: 14px; grid-template-columns: 1fr 5.7em 3.3em; gap: 6px }
+}

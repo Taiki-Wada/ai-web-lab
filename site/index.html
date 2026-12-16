@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>自動化で、何分浮く？ | AI Web Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./calculator.js"></script>
+</head>
+<body>
+  <header>
+    <strong><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true">
+      <path fill="#2145cd" d="M0 26V14h8v12zm11 0V8h8v18zm11 0V2h8v24z"/>
+    </svg>AI Web Lab</strong>
+    <a href="https://github.com/Taiki-Wada/ai-web-lab">GitHub ↗</a>
+  </header>
+  <main>
+    <p class="tag" lang="en">LAB TOOL &nbsp; / &nbsp; 01</p>
+    <h1>自動化で、<span>何分浮く？</span></h1>
+    <p>同じ量の仕事を手作業と自動化で比べて、初期設定にかけた時間を何週間で取り戻せるか試せます。</p>
+    <div class="panels">
+      <form id="inputs" autocomplete="off">
+        <div class="row"><h2>人の作業時間</h2><button type="reset">例に戻す</button></div>
+        <p id="hint">初期値は架空の例です。各欄に 0〜9,999 の整数を入力してください。</p>
+        <label>手作業の合計 <input name="manual" type="number" min="0" max="9999" value="120" required>分 / 週</label>
+        <label>自動化後の確認・承認 <input name="review" type="number" min="0" max="9999" value="20" required>分 / 週</label>
+        <label>自動化後の障害対応 <input name="repair" type="number" min="0" max="9999" value="10" required>分 / 週</label>
+        <label>初期設定（初回のみ） <input name="setup" type="number" min="0" max="9999" value="240" required>分</label>
+      </form>
+      <section aria-label="試算結果" aria-live="polite" aria-atomic="true">
+        <noscript>試算には JavaScript を有効にしてください。</noscript>
+        <p id="error" hidden>入力を確認してください。すべての欄に 0〜9,999 の整数が必要です。</p>
+        <div id="results" hidden>
+          <h2 id="outcome"></h2>
+          <p class="hero"><b id="minutes"></b> 分 / 週</p>
+          <div class="row">手作業 <strong id="before"></strong></div>
+          <div class="track"><div id="manualBar"></div></div>
+          <div class="row">自動化後 <strong id="after"></strong></div>
+          <div class="track"><div id="autoBar"></div></div>
+          <div class="row payback">初期設定の回収 <strong id="weeks"></strong></div>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>計算方法と試算の前提</summary>
+      <p>週の短縮時間は、手作業の合計から確認・承認と障害対応を引いた値です。保守や指示の時間も重複しないように含めてください。</p>
+      <p>毎週同じ負担が続くと仮定し、初期設定の時間を週の短縮時間で割って、週単位で切り上げます。費用や成果物の品質は考慮していません。</p>
+    </details>
+  </main>
+  <footer>AI Web Lab は、Webサイトの自律運営を検証するプロジェクトです。入力値はブラウザ内で計算し、送信しません。</footer>
+</body>
+</html>
