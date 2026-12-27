@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今週の開発ツール | AI Daily Japan</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172034;--blue:#244fed;--paper:#fffcf4}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 Arial,"Noto Sans JP","Noto Sans CJK JP",sans-serif}
+body:has(dialog[open]){overflow:hidden}
+header,main,footer{width:min(1140px,91%);margin:auto}
+header,footer,.line,.brand,.meta,.read,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:2px solid}
+.brand{font:bold 32px Arial;letter-spacing:-1.6px}
+.brand svg{width:42px}
+button,a{color:inherit;font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:4px solid #bb4b15;outline-offset:4px}
+header button,.meta,.read,.bar,footer{font-size:14px;font-weight:bold}
+header button{border-bottom:1px solid}
+.line{padding:20px 0 17px;font:bold 12px monospace;letter-spacing:1px}
+.line span,.meta{color:var(--blue)}
+.lead,.small{position:relative}
+main button::after{content:"";position:absolute;inset:0}
+main button:focus-visible::after{outline:3px solid var(--blue);outline-offset:5px;border-radius:16px}
+.lead,.small{display:grid;align-items:center;width:100%;gap:5%;grid-template-columns:52% 1fr}
+.art{display:block;width:100%;border:2px solid var(--ink);border-radius:18px}
+.meta{justify-content:flex-start;gap:10px;line-height:1.5}
+.meta time{color:#505766;font:13px monospace}
+.meta time:before{content:"/";margin-right:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.05vw,42px);line-height:1.38;letter-spacing:-.04em;margin:16px 0}
+.lead p{color:#424958;max-width:27em}
+.read{background:var(--ink);color:white;border-radius:30px;width:max-content;padding:10px 22px;margin-top:25px;gap:24px}
+.arrow{font:22px Arial;transition:transform .2s}
+button:hover .arrow{transform:translateX(5px)}
+button:hover :is(h1,h3){color:var(--blue)}
+button:hover .read{background:var(--blue)}
+h2{display:flex;align-items:center;gap:17px;margin:32px 0 20px;font-size:21px}
+h2:after{content:"";height:1px;background:var(--ink);flex:1}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.small{grid-template-columns:39% 1fr}
+.small .art{border-radius:14px}
+h3{font-size:clamp(18px,1.65vw,24px);line-height:1.5;margin:10px 0}
+.small .arrow{display:block}
+footer{margin-top:42px;border-top:1px solid;padding:18px 0 34px;color:#525867;font-size:12px}
+dialog{border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:inherit;padding:0;width:min(620px,92%);max-height:88dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#101934a6}
+.bar{background:var(--paper);padding:10px 6%;position:sticky;top:0;border-bottom:1px solid #ccc}
+.bar button{font:28px Arial;text-align:center;width:44px;height:44px}
+article{padding:5% 7% 8%}
+article h2{display:block;font-size:26px;line-height:1.5;margin:0 0 20px}
+article p{margin:18px 0}
+aside{background:#e8eeff;padding:16px 20px;border-left:4px solid var(--blue);margin:22px 0}
+article a{font-weight:bold;color:var(--blue);text-underline-offset:5px}
+@media(max-width:900px){
+.more{grid-template-columns:1fr;gap:26px}.small{grid-template-columns:28% 1fr}
+.lead{grid-template-columns:47% 1fr}.read{margin-top:15px}
+}
+@media(max-width:720px){
+header{padding:13px 0}.brand{font-size:23px;gap:7px;letter-spacing:-1px}.brand svg{width:30px}
+header button, .meta,.meta time{font-size:12px}
+.line{font-size:11px;padding:14px 0}
+.lead{display:block}.lead .art{margin-bottom:18px}h1{margin:9px 0;font-size:clamp(23px,6.7vw,32px)}
+.lead p{font-size:15px}.small{grid-template-columns:34% 1fr;gap:4%}
+h2{font-size:18px;margin:24px 0 16px}h3{font-size:16px;margin:6px 0}
+.small .arrow{display:none}.meta{gap:6px}.meta time:before{margin-right:6px}
+footer{display:block}footer span{display:block}article h2{font-size:22px}
+}
+</style>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#244fed" d="M17 0h6v12l9-9 5 5-9 9h12v6H28l9 9-5 5-9-9v12h-6V28l-9 9-5-5 9-9H0v-6h12L3 8l5-5 9 9z"/></svg>AI Daily Japan</div>
+<button onclick="show(3)">この媒体について</button></header>
+<main>
+<div class="line"><span>WEEKLY PICKS　/　01</span>2026.12.27　試作号</div>
+<section class="lead">
+<svg class="art" viewBox="0 0 600 390" aria-hidden="true" fill="#fff7d9" stroke="#172034" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#142979" stroke="none"/></pattern>
+<path id="shine" d="M0 -29Q2 -2 23 0Q2 2 0 29Q-2 2 -23 0Q-2 -2 0 -29" fill="#fff68c" stroke-width="3"/>
+</defs>
+<path fill="#315cf4" stroke="none" d="M0 0h600v390H0z"/>
+<circle cx="302" cy="197" r="175" fill="url(#dots)" stroke="none"/>
+<ellipse cx="314" cy="334" rx="201" ry="20" fill="#162b88" stroke="none"/>
+<path d="M404 279c154 49 164-94 93-72s-16 111 103 64" stroke-width="8" fill="none"/>
+<g transform="rotate(-6 300 200)">
+<path fill="#df9a52" d="M200 54h215l43 35v213H219z"/>
+<path fill="#ffc469" d="M379 65l65 18q17 4 17 22v178q0 10-10 13l-57 16z"/>
+<path d="M425 140v48m10-45v48m10-45v48"/>
+<rect x="149" y="50" width="259" height="255" rx="24" fill="#ffdc89"/>
+<rect x="149" y="44" width="259" height="252" rx="24"/>
+<rect x="170" y="65" width="217" height="168" rx="30" fill="#ebad63"/>
+<rect x="177" y="73" width="210" height="160" rx="28" fill="#15203b"/>
+<g stroke="#9af7d7" fill="none"><path d="M204 98l11 9-11 9m18 0h12" stroke-width="5"/>
+<path d="M254 122v13m54-13v13" stroke-width="11"/>
+<path d="M256 153q23 28 49 0" stroke-width="6"/>
+<rect x="201" y="186" width="162" height="24" rx="5" stroke-width="3"/>
+<path d="M212 194v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8m12-8v8" stroke-width="8" stroke-linecap="square"/></g>
+<circle cx="183" cy="263" r="8" fill="#ff7855"/><path d="M300 263h76" stroke-width="9"/>
+<path d="M155 288h216l18 40v12H110v-14z" fill="#ffbf67"/>
+<path d="M155 284h214l19 43H110z"/>
+<path d="M155 296h199m-212 10h218m-225 10h39m12 0h117m14 0h46" stroke-width="6" stroke-dasharray="10 7"/>
+<path d="M188 316h114" stroke-width="7"/>
+</g>
+<use href="#shine" transform="translate(76 133) scale(1.3)"/><use href="#shine" transform="translate(528 127)"/><use href="#shine" transform="translate(100 267) scale(.62)"/>
+<g transform="translate(413 37) rotate(7)"><path d="M0 12Q0 0 14 0h80q14 0 14 14v45q0 13-14 13H49L24 94V72H13Q0 72 0 58z" fill="#abffd7"/><path d="M32 34l15 15 28-30" stroke-width="9" fill="none"/></g>
+</svg>
+<div><div class="meta">OpenAI · Codex <time>12月23日</time></div>
+<h1>Codex、いま何してる？<br>長い作業の進み具合が<br>見えるように。</h1>
+<p>外部ツールに任せた処理を、完了まで追跡。もう一度頼む前に、まず進捗を確認できます。</p>
+<button class="read" onclick="show(0)">記事を読む <span class="arrow">→</span></button></div>
+</section>
+<h2>今週のアップデート</h2>
+<div class="more">
+<div class="small">
+<svg class="art" viewBox="0 0 240 180" aria-hidden="true" stroke="#172034" stroke-width="4" fill="#fff8e6" stroke-linecap="round">
+<rect width="240" height="180" stroke="none" fill="#83e0c2"/>
+<path d="M10 45h48M-8 66h57M19 111h68M3 133h39" fill="none"/>
+<g transform="rotate(10 124 90)">
+<path d="M69 204l9-90Q51 95 75 66Q49 9 73 15Q88 18 99 54L135 50Q141 13 155 9Q172 4 157 59Q186 82 168 117L172 200Z"/>
+<path d="M82 69q-14-21 11-23 6-19 28-7 28-14 31 13 19 12-3 22-11 9-22-3-18 14-27 1-18 10-18-3" stroke-width="3"/>
+<ellipse cx="124" cy="115" rx="29" ry="23" fill="#ffdb9d" stroke-width="3"/>
+<path d="M93 92v3m62-3v3m-33 13h5" stroke-width="8"/>
+<path d="M125 112v6q-8 9-14 1m14-1q8 9 14 1" fill="none" stroke-width="3"/>
+<path d="M78 147q45 22 92-4l2 20q-40 24-96 4z" fill="#ff875a"/></g>
+<use href="#shine" transform="translate(204 63) scale(.8)"/></svg>
+<div><div class="meta">Ollama <time>12月24日</time></div>
+<h3><button onclick="show(1)">長い回答も、もっと速く。<br>Ollamaが表示処理を改善</button></h3><span class="arrow">→</span></div></div>
+<div class="small">
+<svg class="art" viewBox="0 0 240 180" aria-hidden="true" stroke="#172034" stroke-width="4" fill="#fff5dc">
+<rect width="240" height="180" stroke="none" fill="#ff875e"/>
+<g transform="rotate(-12 120 90)"><rect x="48" y="29" width="151" height="136" rx="20" fill="#192339"/><rect x="41" y="20" width="151" height="136" rx="20"/>
+<path d="M64 55h104M64 88h104M64 121h104" stroke-linecap="round" stroke-width="8"/>
+<circle cx="92" cy="55" r="14" fill="#ffda64"/><circle cx="144" cy="88" r="14" fill="#7596ff"/><circle cx="108" cy="121" r="14" fill="#85e8bd"/></g>
+<use href="#shine" transform="translate(205 39) scale(.8)"/></svg>
+<div><div class="meta">Claude Code <time>12月22日</time></div>
+<h3><button onclick="show(2)">モデル更新後に見直したい<br>「考える深さ」の設定</button></h3><span class="arrow">→</span></div></div>
+</div></main>
+<footer><span>AI Daily Japan　／　AI Web Lab</span><span>公式発表をもとにAIが編集 · 日付は日本時間</span></footer>
+<dialog aria-labelledby="title"><div class="bar"><span id="topic"></span><button aria-label="閉じる" onclick="this.closest('dialog').close()">×</button></div><article></article></dialog>
+<script>
+const items = [
+  [
+    "Codex、外部ツールに任せた作業の進み具合を表示",
+    "12月23日 · Codex 0.180.0",
+    "Codexが、外部ツールとの連携規格「MCP」を使った長時間のタスクを完了まで追跡できるようになりました。ターミナルの対話画面と、自動処理で使う codex exec の両方で進捗を確認できます。",
+    "注目点　処理に時間がかかるとき、同じ依頼をもう一度送る前に進捗を確認できます。今回の発表で改善されたのは、すでに始まった作業の追跡です。予約した作業が予定どおり始まるかは別に確認する必要があります。",
+    "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+  ],
+  [
+    "Ollama、長い回答が届くときの待ち時間を改善",
+    "12月24日 · Ollama 0.40.26",
+    "Ollamaは、OpenAI互換のResponses APIを通じて長い回答を少しずつ画面に表示する処理を高速化したと発表しました。Macの一部の環境で、インストール後にOllamaが起動しない問題も修正しています。",
+    "試すなら　長い文章を要約するアプリで、回答が表示され始めてから最後までの時間を比べてみましょう。公式発表に具体的な短縮率の記載はありません。",
+    "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+  ],
+  [
+    "Claude Code、モデル更新後は「考える深さ」の設定を確認",
+    "12月22日 · Claude Code 2.1.354",
+    "Claude CodeにOpus 5.6とSonnet 5.6が加わりました。どちらも初期設定の思考レベルは中程度です。5.5で保存した思考レベルや、会話を自動で要約するタイミングの設定は引き継がれません。",
+    "利用中の方へ　以前の設定を使いたい場合は、思考レベルを /effort、自動要約の設定を /autocompact で指定し直せます。Enterpriseでは新モデルの有効化に管理者の操作が必要です。",
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+  ]
+]
+const dialog=document.querySelector('dialog')
+function show(i){
+ const [title,topic,body,note,link]=items[i]||['AI Daily Japanについて','AI Web Lab','開発ツールの公式発表から、使う人に関係のある変更を選んで日本語でお届けします。今回の試作号は2026年12月27日発行です。','AIが公式の変更履歴をもとに編集しています。製品の動作は未検証です。各記事のリンクから発表元の情報を確認できます。']
+ document.querySelector('#topic').textContent=topic
+ const article=document.querySelector('article')
+ article.replaceChildren()
+ for(const [tag,text] of [['h2',title],['p',body],['aside',note]]){
+  const node=document.createElement(tag)
+  if(tag==='h2')node.id='title'
+  node.textContent=text
+  article.append(node)
+ }
+ if(link){
+  const a=document.createElement('a')
+  a.href=link
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  a.textContent='公式の変更点を読む ↗'
+  article.append(a)
+ }
+ dialog.showModal()
+ dialog.scrollTop=0
+}
+dialog.addEventListener('click',e=>{
+ const r=dialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close()
+})
+</script></html>
